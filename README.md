@@ -30,12 +30,38 @@ Em um ou dois minutos o site fica em:
 
 ## Como atualizar
 
-Esta cópia é **estática**: quem abrir lê, ninguém edita pela página.
+Este repositório é a **versão oficial** do site. Não existe outra cópia editável:
+o artifact que deu origem a ele não pode ser compartilhado fora da organização
+MENDES JUNIOR, então não serve de origem.
 
-A versão editável vive como artifact no claude.ai. Lá o Alexandre entra, adiciona uma
-matéria, muda a bio e publica — mas essa mudança **não chega sozinha até aqui**. Para
-sincronizar, é preciso gerar o `index.html` de novo a partir da versão do artifact e dar
-commit.
+O conteúdo mora dentro do `index.html`, num bloco JSON identificado por
+`<script type="application/json" id="seed">`. Cada trabalho é um objeto:
+
+```json
+{
+  "id": "w32",
+  "date": "2026-12",
+  "title": "Título da matéria",
+  "sub": "Linha de apoio, ou string vazia",
+  "outlet": "Music Non Stop / UOL",
+  "kind": "Reportagem",
+  "printed": false,
+  "url": "https://...",
+  "img": "",
+  "featured": false
+}
+```
+
+- `date` ordena a lista: `AAAA-MM-DD`, `AAAA-MM` ou `AAAA`.
+- `featured` sobe o item para o bloco Destaques, no topo.
+- `printed` liga a etiqueta rosa de material impresso.
+- `url` vazio faz a página mostrar "material impresso — sem versão on-line".
+- `img` aceita o nome de um arquivo de imagem commitado aqui ao lado.
+
+Mesma lógica para `career` (trajetória) e `brands` (marcas).
+
+A rotina combinada: o Alexandre manda o link da matéria nova, e a atualização é feita
+aqui, com commit. O GitHub Pages republica sozinho em cerca de um minuto.
 
 Se o site mudar de endereço (domínio próprio, por exemplo), trocar também as URLs
 absolutas nas tags `og:` e `canonical` do `<head>`, senão a prévia de link continua
