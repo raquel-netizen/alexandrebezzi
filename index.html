@@ -1839,9 +1839,9 @@ body.editing{padding-bottom:84px}
   function vitrineSection(){
     var itens = sortedWorks().filter(function(w){ return !!w.img; });
     if (itens.length < 2) return document.createComment("");
+    var roda = itens.length >= 3;   /* com duas paginas so, a volta ficaria obvia */
 
-    var pista = el("div", {cls: "vit-pista", role: "list"});
-    itens.forEach(function(w){
+    function cartao(w, clone){
       var fig = el("button", {cls: "vit-figura", type: "button",
         "aria-label": "Ampliar a p\u00e1gina de " + w.title}, [el("img", {src: w.img, alt: w.title})]);
       fig.addEventListener("click", function(){ showImage(w.img); });
@@ -1849,10 +1849,20 @@ body.editing{padding-bottom:84px}
       var tit = u
         ? el("h3", {cls: "vit-tit"}, [el("a", {href: u, target: "_blank", rel: "noopener noreferrer", text: w.title})])
         : el("h3", {cls: "vit-tit", text: w.title});
-      pista.appendChild(el("div", {cls: "vit-card", role: "listitem"}, [
+      var c = el("div", {cls: "vit-card", role: "listitem"}, [
         fig, el("div", {cls: "vit-veic", text: w.outlet || ""}), tit
-      ]));
-    });
+      ]);
+      if (clone){
+        /* a copia existe so para dar a volta: nao se le, nao se tabula */
+        c.setAttribute("aria-hidden", "true");
+        c.querySelectorAll("a,button").forEach(function(n){ n.setAttribute("tabindex", "-1"); });
+      }
+      return c;
+    }
+
+    var pista = el("div", {cls: "vit-pista", role: "list"});
+    function serie(clone){ itens.forEach(function(w){ pista.appendChild(cartao(w, clone)); }); }
+    if (roda){ serie(true); serie(false); serie(true); } else { serie(false); }
 
     var CHEVRON = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" '
       + 'stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'
@@ -1861,23 +1871,56 @@ body.editing{padding-bottom:84px}
     var pro = el("button", {cls: "vit-seta pro", type: "button", "aria-label": "Pr\u00f3ximo"});
     ant.innerHTML = CHEVRON; ant.style.transform = "translateY(-50%) rotate(180deg)";
     pro.innerHTML = CHEVRON;
+
+    var L = 0;   /* largura de uma copia inteira */
+    function medir(){
+      if (!roda) return 0;
+      var c = pista.children;
+      return (c.length > itens.length) ? c[itens.length].offsetLeft - c[0].offsetLeft : 0;
+    }
+    function semEncaixe(fn){
+      /* o encaixe por rolagem briga com o salto; desliga-se por um instante */
+      var antes = pista.style.scrollSnapType;
+      pista.style.scrollSnapType = "none";
+      fn();
+      void pista.offsetWidth;
+      pista.style.scrollSnapType = antes;
+    }
+    function recentra(){
+      L = medir();
+      if (L > 0) semEncaixe(function(){ pista.scrollLeft = L; });
+    }
+    function daVolta(){
+      if (!roda || L <= 0) return;
+      if (pista.scrollLeft < L * 0.5 || pista.scrollLeft > L * 1.5){
+        semEncaixe(function(){
+          var n = 0;
+          while (pista.scrollLeft < L * 0.5 && n++ < 6) pista.scrollLeft += L;
+          n = 0;
+          while (pista.scrollLeft > L * 1.5 && n++ < 6) pista.scrollLeft -= L;
+        });
+      }
+    }
+
     function passo(){
       var c = pista.querySelector(".vit-card");
-      return c ? c.getBoundingClientRect().width + 16 : 260;
+      var gap = parseFloat(getComputedStyle(pista).columnGap) || 16;
+      return c ? c.getBoundingClientRect().width + gap : 260;
     }
-    function anda(dir){
-      pista.scrollBy({ left: dir * passo(), behavior: suave() });
-    }
+    function anda(dir){ pista.scrollBy({ left: dir * passo(), behavior: suave() }); }
     ant.addEventListener("click", function(){ anda(-1); });
     pro.addEventListener("click", function(){ anda(1); });
-    function pontas(){
-      var fim = pista.scrollWidth - pista.clientWidth;
-      ant.hidden = pista.scrollLeft <= 2;
-      pro.hidden = pista.scrollLeft >= fim - 2;
-    }
-    pista.addEventListener("scroll", pontas, { passive: true });
-    requestAnimationFrame(pontas);
-    window.addEventListener("resize", pontas);
+
+    /* so da a volta quando a rolagem assenta, para nao cortar a animacao */
+    var espera = null;
+    pista.addEventListener("scroll", function(){
+      if (espera) clearTimeout(espera);
+      espera = setTimeout(daVolta, 140);
+    }, { passive: true });
+
+    requestAnimationFrame(recentra);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(recentra).catch(function(){});
+    window.addEventListener("resize", function(){ L = medir(); });
 
     return el("div", {cls: "vitrine", id: "destaques"}, [
       el("div", {cls: "wrap"}, [
