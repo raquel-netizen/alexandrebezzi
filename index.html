@@ -115,9 +115,25 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* ---------- faixa de veículos ---------- */
 .band{border-block:1px solid var(--rule);padding-block:1.1rem;margin-block:clamp(1.5rem,4vw,2.5rem)}
-.band-in{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.4rem}
-.band-in .lbl{flex:0 0 auto;margin-right:.3rem}
-.band-in span.v{font-family:var(--display);font-weight:800;font-size:clamp(.95rem,2vw,1.15rem);letter-spacing:-.01em;text-transform:uppercase}
+.band-in{display:flex;align-items:center;gap:1.1rem}
+.band-in .lbl{flex:0 0 auto}
+.ticker{flex:1 1 auto;min-width:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30px,#000 calc(100% - 52px),transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 30px,#000 calc(100% - 52px),transparent 100%)}
+.track{display:flex;align-items:center;width:max-content;gap:2rem;will-change:transform;
+  animation:desfila var(--dur,40s) linear infinite}
+.ticker:hover .track,.ticker:focus-within .track{animation-play-state:paused}
+@keyframes desfila{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.track span.v{display:inline-flex;align-items:center;gap:2rem;white-space:nowrap;
+  font-family:var(--display);font-weight:800;font-size:clamp(.95rem,2vw,1.15rem);
+  letter-spacing:-.01em;text-transform:uppercase}
+.track span.v::after{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+@media (prefers-reduced-motion:reduce){
+  .track{animation:none}
+  .ticker{overflow-x:auto;-webkit-mask-image:none;mask-image:none;scrollbar-width:none}
+  .ticker::-webkit-scrollbar{display:none}
+  .track span.v[aria-hidden]{display:none}
+}
 
 /* ---------- seções ---------- */
 section{padding-block:clamp(2.2rem,5vw,3.4rem);scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
@@ -323,6 +339,7 @@ body.editing{padding-bottom:84px}
   "L'Officiel",
   "UOL",
   "TMDQA!",
+  "SIDE",
   "Aliena",
   "CHIC",
   "R7",
@@ -726,8 +743,8 @@ body.editing{padding-bottom:84px}
   },
   {
    "id": "w31",
-   "date": "2019",
-   "title": "Festivais indie",
+   "date": "2019-12",
+   "title": "Com a palavra… a resistência",
    "sub": "Organizadores do DoSol (Natal), Balaclava Fest (São Paulo), Bananada (Goiânia) e Se Rasgum (Belém) contam as dores e as vitórias de tocar um festival independente no Brasil.",
    "outlet": "Rolling Stone Brasil",
    "kind": "Reportagem",
@@ -1179,6 +1196,66 @@ body.editing{padding-bottom:84px}
    "img": "",
    "featured": false,
    "url": "https://www.tenhomaisdiscosqueamigos.com/2015/03/31/resenha-prodigy-day-enemy/"
+  },
+  {
+   "id": "w-rs-trincheiras",
+   "date": "2019-12",
+   "outlet": "Rolling Stone Brasil",
+   "title": "Trincheiras urbanas",
+   "sub": "Artistas como Iaco e o Coletivo Opni levam arte para o emaranhado cinzento de São Paulo, no centro ou na periferia.",
+   "kind": "Reportagem",
+   "printed": true,
+   "url": "",
+   "img": "",
+   "featured": false
+  },
+  {
+   "id": "w-lofficiel-ternorei",
+   "date": "2019-09",
+   "outlet": "L'Officiel Brasil #69",
+   "title": "Violeta com caimento perfeito",
+   "sub": "Entrevista com o Terno Rei sobre o álbum Violeta, a cena indie brazuca e, claro, um pouco de moda.",
+   "kind": "Entrevista",
+   "printed": true,
+   "url": "",
+   "img": "",
+   "featured": true
+  },
+  {
+   "id": "w-housemag-cohen",
+   "date": "2013",
+   "outlet": "House Mag",
+   "title": "Renato Cohen, ontem e hoje",
+   "sub": "Panorama da carreira do DJ e produtor e do estado da cena eletrônica brasileira à época.",
+   "kind": "Entrevista",
+   "printed": true,
+   "url": "",
+   "img": "",
+   "featured": false
+  },
+  {
+   "id": "w-side-discoveneno",
+   "date": "2026-12",
+   "outlet": "SIDE Magazine",
+   "title": "O instinto do garimpo e a curadoria sem roteiro de Disco Veneno",
+   "sub": "Lucas Nonose fala do ritual de garimpar discos desde 2013 em Curitiba e da recusa ao set engessado.",
+   "kind": "Entrevista",
+   "printed": false,
+   "url": "",
+   "img": "",
+   "featured": true
+  },
+  {
+   "id": "w-side-doval",
+   "date": "2026-11",
+   "outlet": "SIDE Magazine",
+   "title": "Morte ao cafona, fim do filtro e fantasia nas ruas",
+   "sub": "André Do Val, com passagens por Elle, L'Officiel e Marie Claire, analisa a nova ordem da moda.",
+   "kind": "Entrevista",
+   "printed": false,
+   "url": "",
+   "img": "",
+   "featured": false
   }
  ],
  "career": [
@@ -1193,6 +1270,12 @@ body.editing{padding-bottom:84px}
    "when": "2026 — hoje",
    "org": "Bezzi",
    "role": "Autor da newsletter semanal e da série de entrevistas Papo Bezzi."
+  },
+  {
+   "id": "c-side",
+   "when": "2026 — hoje",
+   "org": "SIDE Magazine",
+   "role": "Entrevistas sobre moda, cena e cultura de pista."
   },
   {
    "id": "c03",
@@ -1247,6 +1330,12 @@ body.editing{padding-bottom:84px}
    "when": "2014 — 2015",
    "org": "TMDQA!",
    "role": "Colunista. Mixed Up, coluna de música eletrônica e cena clubber, com 44 edições."
+  },
+  {
+   "id": "c-deepbeep",
+   "when": "2014 — 2015",
+   "org": "Deep Beep",
+   "role": "Colunista de música eletrônica."
   },
   {
    "id": "c11",
@@ -1652,8 +1741,27 @@ body.editing{padding-bottom:84px}
   }
 
   function band(){
-    var inner = el("div", {cls: "band-in"}, [el("span", {cls: "lbl", text: "Publicou em"})]);
-    (DATA.outlets || []).forEach(function(o){ inner.appendChild(el("span", {cls: "v", text: o})); });
+    var lista = DATA.outlets || [];
+    var track = el("div", {cls: "track"});
+    // duas cópias idênticas: a animação anda metade da pista e recomeça sem emenda visível
+    [false, true].forEach(function(copia){
+      lista.forEach(function(o){
+        var s = el("span", {cls: "v", text: o});
+        if (copia) s.setAttribute("aria-hidden", "true");
+        track.appendChild(s);
+      });
+    });
+    var tick = el("div", {cls: "ticker"}, [track]);
+    var inner = el("div", {cls: "band-in"}, [el("span", {cls: "lbl", text: "Publicou em"}), tick]);
+
+    // velocidade constante (~55 px/s) seja qual for o número de veículos
+    function ritmo(){
+      var metade = track.scrollWidth / 2;
+      if (metade > 0) track.style.setProperty("--dur", Math.max(18, Math.round(metade / 55)) + "s");
+    }
+    requestAnimationFrame(ritmo);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ritmo).catch(function(){});
+
     return el("div", {cls: "band"}, [el("div", {cls: "wrap"}, [inner])]);
   }
 
@@ -2123,6 +2231,3 @@ body.editing{padding-bottom:84px}
   }
 })();
 </script>
-
-</body>
-</html>
