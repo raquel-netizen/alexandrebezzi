@@ -329,9 +329,9 @@ body.editing{padding-bottom:84px}
   "MTV"
  ],
  "about": [
-  "Escrevo há mais de vinte anos sobre música, moda e comportamento — quase sempre de dentro. Comecei na MTV Brasil em 2001, assinei coluna na CHIC de Gloria Kalil entre 2007 e 2010 e passei por Vírgula, Rolling Stone Brasil, L'Officiel e UOL.",
+  "Escrevo há mais de vinte anos sobre música, moda e comportamento. Comecei na MTV Brasil em 2001, assinei coluna na CHIC de Gloria Kalil entre 2007 e 2010 e passei por Vírgula, Rolling Stone Brasil, L'Officiel e UOL.",
   "Também sou DJ e produtor. São 27 anos entre pistas, redações e estúdio, de São Paulo a Florianópolis, com curadoria musical para Lacoste, Magalu, Ellus, Colcci, Forum e Fashion Week.",
-  "Isso muda o que eu consigo apurar. As pessoas sobre quem escrevo são, muitas vezes, pessoas com quem já dividi pista, cabine e camarim — e isso abre portas que um release não abre.",
+  "Isso muda o que eu consigo apurar. As pessoas sobre quem escrevo são, muitas vezes, pessoas com quem já dividi pista, cabine e camarim. Com elas eu consigo conversar, não só entrevistar.",
   "Hoje assino o blog Music Non Stop, da UOL, publico a newsletter Bezzi toda semana e escrevo para revistas impressas, como a Aliena."
  ],
  "email": "bezziassessoria@gmail.com",
@@ -1628,12 +1628,9 @@ body.editing{padding-bottom:84px}
       var visiveis = corta ? itens.slice(0, LIMITE) : itens;
       visiveis.forEach(function(w){ index.appendChild(workRow(w)); });
       if (itens.length > LIMITE + 4){
-        var faltam = itens.length - LIMITE;
         var b = el("button", {cls: "mais", type: "button"});
         if (corta){
           b.appendChild(el("span", {text: "Mostrar mais"}));
-          b.appendChild(el("span", {cls: "n", text: String(faltam)}));
-          b.appendChild(el("span", {text: faltam === 1 ? "trabalho" : "trabalhos"}));
           b.appendChild(el("span", {cls: "ch", "aria-hidden": "true", text: "↓"}));
         } else {
           b.appendChild(el("span", {text: "Mostrar menos"}));
