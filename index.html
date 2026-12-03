@@ -140,6 +140,14 @@ footer{scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
 .grp:first-child{padding-top:.7rem}
 .grp.hl{background:var(--accent-soft)}
 .grp.hl .lbl{color:var(--accent)}
+/* o resto do índice fica atrás deste botão: 64 linhas de uma vez cansam */
+.mais{display:flex;align-items:center;justify-content:center;gap:.55rem;width:100%;
+  font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  background:none;border:0;border-bottom:1px solid var(--rule);color:var(--muted);
+  padding:1.1rem 0;cursor:pointer}
+.mais:hover{color:var(--accent)}
+.mais .n{color:var(--accent)}
+.mais .ch{font-size:15px;line-height:1}
 .item{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:.3rem 1.2rem;align-items:start;
   padding-block:1.05rem;border-bottom:1px solid var(--rule);position:relative}
 .item.feat{background:var(--accent-soft)}
@@ -1428,6 +1436,9 @@ body.editing{padding-bottom:84px}
 
   /* ---------- render ---------- */
   var voltarAosFiltros = false;
+  var manterRolagem = null;
+  var expandido = false;
+  var LIMITE = 12;
   function render(){
     root.textContent = "";
     root.appendChild(topbar());
@@ -1443,6 +1454,10 @@ body.editing{padding-bottom:84px}
     document.body.classList.toggle("editing-on", editing);
     renderEditBar();
     marcaAtiva();
+    if (manterRolagem !== null){
+      window.scrollTo(0, manterRolagem);
+      manterRolagem = null;
+    }
     if (voltarAosFiltros){
       voltarAosFiltros = false;
       var sec = document.getElementById("trabalhos");
@@ -1599,20 +1614,47 @@ body.editing{padding-bottom:84px}
       chips.appendChild(el("button", {
         cls: "f", type: "button", "aria-pressed": String(ff.label === filter),
         text: ff.label + " (" + n + ")",
-        on: {click: function(){ filter = ff.label; voltarAosFiltros = true; render(); }}
+        on: {click: function(){ filter = ff.label; expandido = false; voltarAosFiltros = true; render(); }}
       }));
     });
 
     var index = el("div", {cls: "index"});
     var feat = shown.filter(function(w){ return w.featured; });
     var rest = shown.filter(function(w){ return !w.featured; });
+
+    /* mostra os primeiros e guarda o resto atrás de um botão */
+    function listar(itens){
+      var corta = !expandido && itens.length > LIMITE + 4;
+      var visiveis = corta ? itens.slice(0, LIMITE) : itens;
+      visiveis.forEach(function(w){ index.appendChild(workRow(w)); });
+      if (itens.length > LIMITE + 4){
+        var faltam = itens.length - LIMITE;
+        var b = el("button", {cls: "mais", type: "button"});
+        if (corta){
+          b.appendChild(el("span", {text: "Mostrar mais"}));
+          b.appendChild(el("span", {cls: "n", text: String(faltam)}));
+          b.appendChild(el("span", {text: faltam === 1 ? "trabalho" : "trabalhos"}));
+          b.appendChild(el("span", {cls: "ch", "aria-hidden": "true", text: "↓"}));
+        } else {
+          b.appendChild(el("span", {text: "Mostrar menos"}));
+          b.appendChild(el("span", {cls: "ch", "aria-hidden": "true", text: "↑"}));
+        }
+        b.addEventListener("click", function(){
+          manterRolagem = window.scrollY;
+          expandido = !expandido;
+          render();
+        });
+        index.appendChild(b);
+      }
+    }
+
     if (feat.length && rest.length){
       index.appendChild(el("div", {cls: "grp hl"}, [el("span", {cls: "lbl", text: "Destaques"})]));
       feat.forEach(function(w){ index.appendChild(workRow(w)); });
       index.appendChild(el("div", {cls: "grp"}, [el("span", {cls: "lbl", text: "Tudo, por data"})]));
-      rest.forEach(function(w){ index.appendChild(workRow(w)); });
+      listar(rest);
     } else {
-      shown.forEach(function(w){ index.appendChild(workRow(w)); });
+      listar(shown);
     }
     if (!shown.length){
       index.appendChild(el("p", {cls: "nolink", text: "Nenhum trabalho neste filtro ainda."}));
