@@ -224,13 +224,6 @@ footer{scroll-margin-top:calc(64px + env(safe-area-inset-top,0px))}
   border:1px solid var(--rule);color:var(--muted);padding:.17rem .4rem;border-radius:2px;white-space:nowrap}
 .tag.print{border-color:var(--accent);color:var(--accent)}
 /* recorte: o registro da página impressa, levemente torto como um clipping na mesa */
-.it-thumb{grid-column:2;margin-top:.8rem;display:block;border:1px solid var(--rule);border-radius:1px;overflow:hidden;
-  width:max-content;max-width:100%;background:var(--surface);padding:0;cursor:zoom-in;
-  transform:rotate(-1.2deg);transform-origin:left center;
-  box-shadow:0 5px 16px rgba(0,0,0,.13);transition:transform .25s ease}
-.it-thumb:hover,.it-thumb:focus-visible{transform:rotate(0deg)}
-.it-thumb img{display:block;height:118px;width:auto;max-width:100%;object-fit:cover}
-@media (prefers-reduced-motion:reduce){.it-thumb{transform:none}}
 .nolink{color:var(--muted);font-size:13.5px;font-style:italic}
 
 /* ---------- trajetória ---------- */
@@ -367,7 +360,7 @@ body.editing{padding-bottom:84px}
   .it-side{align-items:flex-start;padding-top:.45rem}
   .it-outlet{text-align:left}
   .tags{justify-content:flex-start}
-  .it-thumb,.ctl{grid-column:1}
+  .ctl{grid-column:1}
   .cv-row{grid-template-columns:1fr;gap:.1rem}
 }
 </style>
@@ -2023,13 +2016,6 @@ body.editing{padding-bottom:84px}
       main,
       side
     ]);
-
-    if (w.img){
-      var btn = el("button", {cls: "it-thumb", type: "button", title: "Ampliar", on: {click: function(){ showImage(w.img); }}}, [
-        el("img", {src: w.img, alt: "Registro de " + w.title})
-      ]);
-      row.appendChild(btn);
-    }
 
     if (editing){
       row.appendChild(el("div", {cls: "ctl"}, [
